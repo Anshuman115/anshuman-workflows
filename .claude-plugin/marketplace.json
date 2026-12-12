@@ -1,0 +1,15 @@
+{
+  "name": "anshuman-workflows",
+  "description": "Personal streamlined engineering workflow skills for Oh My Pi, Claude Code, Codex, and Antigravity.",
+  "owner": {
+    "name": "Anshuman Tripathy",
+    "url": "https://github.com/Anshuman115"
+  },
+  "plugins": [
+    {
+      "name": "anshuman-workflows",
+      "description": "Personal streamlined engineering workflow skills: /to-milestones and unified /implement.",
+      "source": "./"
+    }
+  ]
+}

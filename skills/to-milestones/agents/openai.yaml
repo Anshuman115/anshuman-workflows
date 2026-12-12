@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Milestones"
+  short_description: "Group existing tickets into flat, reviewable product milestones"
+policy:
+  allow_implicit_invocation: false

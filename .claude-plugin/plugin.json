@@ -1,0 +1,13 @@
+{
+  "name": "anshuman-workflows",
+  "version": "1.0.0",
+  "description": "Personal streamlined engineering workflow skills: flat milestone planning (/to-milestones) and unified milestone-aware implementation (/implement).",
+  "author": {
+    "name": "Anshuman Tripathy",
+    "url": "https://github.com/Anshuman115"
+  },
+  "homepage": "https://github.com/Anshuman115/anshuman-workflows",
+  "repository": "https://github.com/Anshuman115/anshuman-workflows",
+  "license": "MIT",
+  "keywords": ["workflows", "milestones", "implement", "skills", "omp"]
+}

@@ -61,7 +61,7 @@ At `awaiting-review`:
 - **Missing, blocked or stale QA:** Stop. Even an owner message approving an older revision cannot clear this gate. No merge or next milestone.
 - **Passing independent QA at the current clean milestone HEAD:** Show the evidence and ask for explicit owner approval. QA is not approval.
 - **On explicit owner `"approved"` / `"yes, merge"` for that verified revision:**
-  1. Update `milestones.md`: mark status `approved`, record approval date + verified tag/SHA (and cross-repo peer tag/SHA if applicable).
+  1. Update `milestones.md`: mark status `approved`, record approval date + verified tag/SHA (and, for a shared milestone, the other repo's tested commit).
   2. Merge `<milestone_branch>` into `<base_branch>` with `--no-ff` (sanitized summary in commit message; **never `main`/`master`**).
   3. Create an annotated Git tag on `<base_branch>` (e.g. `<milestone_branch>`).
   4. Delete `<milestone_branch>` and clean up ticket worktrees.

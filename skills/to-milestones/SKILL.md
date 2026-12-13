@@ -12,11 +12,11 @@ Read ../../conventions.md relative to the real skill directory. Reject missing I
 
 ## Hard Rules (No Exceptions)
 
-1. **Never edit existing ticket files or `spec.md`.** Ticket files (or the configured issue tracker) remain the sole source of truth for status, execution state, requirements, and comments. `milestones.md` stores only ticket IDs, milestone goals, verification checks, branch metadata, cross-repo peer pins, the shared milestone table (rule 6), and milestone gate status.
+1. **Never edit existing ticket files or `spec.md`.** Ticket files (or the configured issue tracker) remain the sole source of truth for status, execution state, requirements, and comments. `milestones.md` stores only ticket IDs, milestone goals, verification checks, branch metadata, the shared milestone table (rule 6), and milestone gate status.
 2. **Flat milestones only (`M1`, `M2`, `M3`...).** Never create nested sub-milestones (`M1a`, `M1b`, `M1a1`, `M1.1`). If the user asks for sub-milestones or a slice feels too large, combine into one flat milestone or split into sequential flat milestones (`M1`, `M2`).
 3. **Never target `main` or `master` as `base_branch`.** If the repo is currently on `main`/`master` (or no feature/integration branch exists), **STOP and ask the user** for the feature/integration branch name (e.g. `upgrades-v4`, `feat/<slug>`) before finalizing `milestones.md`. Never silently invent a branch name, and never plan merges into `main`/`master`.
 4. **Freeze `approved` milestones on reruns.** When updating an existing `milestones.md`, never rewrite or alter any milestone whose status is `approved`. Only re-group open/future milestones and flag broken dependencies.
-5. **Preserve prior work and repo boundaries.** Never revert or reschedule already-resolved tickets—list them under `Completed Prior to Milestones`. Never read or edit another repository's tracker; for cross-repo milestones, link only via shared milestone ID + peer contract + tag/SHA pin.
+5. **Preserve prior work and repo boundaries.** Never revert or reschedule already-resolved tickets—list them under `Completed Prior to Milestones`. Never read or edit another repository's tracker; cross-repo milestones link only through the shared table (rule 6), and approval records the other repo's tested commit.
 6. **Features spanning two repos start from one shared milestone table.** The owner approves it once: one row per milestone with ID, user outcome, server routes that go live and the joint check, no ticket IDs. Copy it verbatim into `milestones.md` and place only this repo's tickets under each row; never invent or reorder milestone contents. A screen built earlier on sample data goes live in the row that turns its route on. No table yet? Stop and ask the owner for it.
 
 ## Process
@@ -71,8 +71,7 @@ protected_branch: main   # never merge or push
 - **Branch:** <prefix>-m1
 - **Tickets:** <comma-separated ticket IDs only — statuses stay in ticket files>
 - **Verify:** <Starting state, real action, observable outcome, failure/recovery and affected earlier journeys for independent QA>
-- **Cross-repo peer:** <Optional: peer repo name + shared milestone ID + contract + tag/SHA pinned at review>
-- **Approval:** *(pending)*
+- **Approval:** *(pending)* <at close: date + tested SHA; for a shared milestone also the other repo's tested commit>
 ```
 
 Set `M1` to `active` (or `planned` if the user isn't starting yet) and subsequent milestones to `planned`. Leave all ticket files untouched.

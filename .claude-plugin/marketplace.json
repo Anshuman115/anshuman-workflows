@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "anshuman-workflows",
-      "description": "Personal streamlined engineering workflow skills: /to-milestones and unified /implement.",
+      "description": "Feature planning, ticket review, delegated implementation, independent QA and evidence-based closure.",
       "source": "./"
     }
   ]

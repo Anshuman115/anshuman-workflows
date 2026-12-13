@@ -1,7 +1,7 @@
 {
   "name": "anshuman-workflows",
   "version": "1.0.0",
-  "description": "Personal streamlined engineering workflow skills: flat milestone planning (/to-milestones) and unified milestone-aware implementation (/implement).",
+  "description": "Feature planning, ticket review, delegated implementation, independent QA and evidence-based closure.",
   "author": {
     "name": "Anshuman Tripathy",
     "url": "https://github.com/Anshuman115"

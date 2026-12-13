@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Group existing tickets into **flat, user-verifiable product milestones** (`M1`, `M2`, `M3`...) recorded in one `milestones.md` file alongside `spec.md` / `issues/`.
 
-**Violating the letter of these rules is violating the spirit of these rules.**
+Read ../../conventions.md relative to the real skill directory. Reject missing IDs, duplicate membership and dependency cycles. After planning, hand off to /review-tickets in a fresh session.
 
 ## Hard Rules (No Exceptions)
 
@@ -57,7 +57,7 @@ protected_branch: main   # never merge or push
 - Start new tickets ONLY from the `active` milestone on its milestone branch.
 - Warn and keep off the milestone branch if asked to run a ticket outside `active`.
 - When active tickets finish, set `awaiting-review` and STOP. Never auto-start the next milestone.
-- Merge `<milestone_branch>` -> `base_branch` (`--no-ff` + annotated tag + delete branch) ONLY after explicit owner approval in chat. Never merge into `main`/`master`.
+- Require independent /qa on the current milestone revision and explicit owner approval before merging into the integration branch. Never merge into `main`/`master`.
 
 ## Completed Prior to Milestones
 - <ticket IDs already resolved before adopting milestones, or "None">
@@ -69,7 +69,7 @@ protected_branch: main   # never merge or push
 - **Status:** active
 - **Branch:** <prefix>-m1
 - **Tickets:** <comma-separated ticket IDs only — statuses stay in ticket files>
-- **Verify:** <Concrete end-to-end check the owner (or agent on request) runs at this stop>
+- **Verify:** <Starting state, real action, observable outcome, failure/recovery and affected earlier journeys for independent QA>
 - **Cross-repo peer:** <Optional: peer repo name + shared milestone ID + contract + tag/SHA pinned at review>
 - **Approval:** *(pending)*
 ```

@@ -1,22 +1,22 @@
 ---
-name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+name: write-spec
+description: "Use when the agreed conversation should become a feature spec: no interview, just synthesis of what was discussed."
 disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Read ../../conventions.md relative to the real skill directory. Resolve tracker, triage labels and domain language there. Use the project's spec format when present.
+Read `.local/conventions.md` if present, else ../../conventions.md relative to this skill's real directory. Use the project's spec format when present.
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
+1. Explore the repo to understand the current state of the codebase, if you haven't already. Read `.local/lessons.md` and `.local/glossary.md` if present. Use the project's domain glossary vocabulary throughout the spec, and respect decisions already recorded in earlier specs.
 
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec below in the configured tracker. Record entry, success, correction, cancellation, failure, recovery and restart behavior for each relevant journey. Distinguish owner decisions from unresolved choices; never label unresolved work ready. Hand off to /to-tickets.
+3. Write the spec below to `.local/features/<feature>/spec.md` (ask for the feature slug if unclear). Record entry, success, correction, cancellation, failure, recovery and restart behavior for each relevant journey. Distinguish owner decisions from unresolved choices; never label unresolved work ready. Hand off to /split-work.
 
 <spec-template>
 
@@ -55,6 +55,10 @@ A list of implementation decisions that were made. This can include:
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
 
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+
+## Decisions and rationale
+
+Each significant decision, the alternative rejected, and why. This replaces a separate ADR.
 
 ## Testing Decisions
 

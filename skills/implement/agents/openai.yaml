@@ -1,5 +1,5 @@
 interface:
   display_name: "Implement"
-  short_description: "Implement a ticket, spec, or milestone with review gates"
+  short_description: "Implement a work package, feature, or milestone with owner approval gates"
 policy:
   allow_implicit_invocation: false

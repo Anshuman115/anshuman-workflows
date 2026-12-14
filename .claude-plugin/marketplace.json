@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "anshuman-workflows",
-      "description": "Feature planning, delegated implementation, optional ticket review and QA, and owner-confirmed closure.",
+      "description": "Feature planning in work packages, delegated implementation, optional review and QA, and owner-confirmed closure.",
       "source": "./"
     }
   ]

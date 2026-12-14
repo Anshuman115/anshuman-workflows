@@ -1,6 +1,10 @@
 # Delegation
 
-The owner chooses scope, product behavior, release and cost exceptions. The orchestrator is the high-capability model already running the session. Spend its context on design, dependencies, risk, integration and verification, not repetitive edits. A premium lead is not permission to spawn premium workers.
+The master copy; /setup-workflow copies it to `.local/delegation.md`, which overrides this file for that repository.
+
+The owner chooses scope, product behavior, release and cost exceptions. The lead is the high-capability model already running the session: it thinks, designs, supervises and verifies. Cheap workers do the hands-on work. Spend the lead's context on design, dependencies, risk, integration and verification, not repetitive edits. A premium lead is not permission to spawn premium workers.
+
+Cheap workers save real money; use them by default. They are workers, not thinkers: give them exact steps, exact values, file names and examples, never product decisions.
 
 ## Default to DeepSeek
 
@@ -16,6 +20,10 @@ Check the live roster and owner corrections before each wave. Never carry free-w
 
 Apply the same comparison before using a new candidate. Free access alone never qualifies a worker.
 
+## Learned routing
+
+When a worker fails or has to be escalated, the lead adds one line to `.local/delegation.md`, for example "DeepSeek Flash fails Gradle build errors: send to Sol." Read these lines before each wave. Remove a line when the model behind it changes.
+
 | Work | Default route |
 | --- | --- |
 | Tiny edit or decision dependent on chat context | Lead handles inline |
@@ -27,15 +35,15 @@ These are role examples, not hardcoded provider IDs. Respect local overrides. Ne
 
 ## Dispatch and join
 
-1. Read the tracker and source first. Establish shared interfaces, ownership and test boundaries. Present a short wave table: ticket, owner/model, isolated checkout, blockers, overlap and expected check. Respect the chosen sequential or parallel mode.
-2. Claim only ready work with landed prerequisites. One ticket, one owner, one isolated checkout from the right branch. Use ovnfs where configured; otherwise follow the project's isolation method. Parallelize disjoint tickets as they become ready. Serialize conflicting migrations, registries, generated outputs and other shared writes. Never start another milestone early.
-3. Give a worker only the relevant spec, decisions, ticket and exact brief below. No recursive delegation. Prefer one run and one review per ticket. Split unusually risky work at a testable boundary. Free workers get explicit values and examples, not product choices.
+1. Read the work packages and source first. Establish shared interfaces, ownership and test boundaries. Present a short wave table: work package, owner/model, isolated checkout, blockers, overlap and expected check. Respect the chosen sequential or parallel mode.
+2. Claim only ready work with landed prerequisites. One work package, one owner, one isolated checkout from the right branch. Use the host's checkout method (ovnfs in omp); otherwise follow the project's isolation method. Parallelize disjoint work packages as they become ready. Serialize conflicting migrations, registries, generated outputs and other shared writes. Never start another milestone early.
+3. Give a worker only its own work package, the spec sections it cites, and the exact brief below. Never the whole plan. No recursive delegation. Prefer one run and one review per work package. Split unusually risky work at a testable boundary.
 4. Review the actual diff, not the worker summary. Check contract changes, callers, deleted/weakened tests, state ownership, failure recovery, duplicate submissions and stale replies. Reject with the failing scenario and expected result. If repeated attempts fail, narrow the problem or escalate with evidence; no blind retries.
-5. Lead owns integration, combined checks and tracker updates. Integrate only reviewed work, verify the join once per project policy, report failures and preserve unmerged work. Remove only owned, safely integrated checkouts. Workers never approve, merge or publish.
+5. Lead owns integration, combined checks and work package updates. Integrate only reviewed work, verify the join once per project policy, report failures and preserve unmerged work. Remove only owned, safely integrated checkouts. Workers never approve, merge or publish.
 
 ## Worker brief
 
-- Ticket, approved outcome and explicit non-goals:
+- Work package, approved outcome and explicit non-goals:
 - Checkout, files owned and read-only interfaces:
 - Required decisions, examples and relevant prior art:
 - Acceptance cases, failure cases and permitted scoped checks:

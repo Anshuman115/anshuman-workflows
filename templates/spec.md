@@ -4,7 +4,7 @@
 
 ## Solution and user stories
 
-## Decisions and constraints
+## Decisions, rationale and constraints
 
 ## Journeys, interruptions and recovery
 

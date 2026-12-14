@@ -1,44 +1,55 @@
 # Anshuman Workflows
 
-How I take a feature from an idea to an accepted, archived result. The skills are entry points. [Delegation](delegation.md) controls who does the work, [conventions](conventions.md) define the handoffs, [UI checks](ui-checks.md) guide the optional review and QA of screen states, and [templates](templates/) carry decisions between chats.
+My way of taking a feature from an idea to a closed, archived result. It is [Matt Pocock's skills](https://github.com/mattpocock/skills) adapted to how I work, with a few additions: milestones with owner approval, closure, a lead model that delegates to cheap workers, and private planning files.
 
 ## Install
-
-From this checkout, on macOS or Linux with Bash:
-
-```bash
-bash install.sh
-```
-
-On a **new machine after this version is published**, with Git and GitHub access:
 
 ```bash
 git clone https://github.com/Anshuman115/anshuman-workflows.git "$HOME/anshuman-workflows" && bash "$HOME/anshuman-workflows/install.sh"
 ```
 
-Keep the checkout: the installer links skills into ~/.agents/skills, ~/.omp/agent/skills and ~/.claude/skills. Existing conflicting entries, including symlinks and legacy implement-spec, are moved into a dated backup under ~/.omp/agent/backups. Rerun after adding skills. Reload the agent. Hosts may use /skill:name or a plugin prefix instead of /name. Use either the installer or the Claude plugin, not both. The installer does not change provider settings or install browsers, SDKs, devices or credentials.
+The installer links the skills into `~/.agents/skills`, `~/.omp/agent/skills` and `~/.claude/skills`. Keep the checkout, rerun after pulling, and reload the agent. Some hosts use `/skill:name` or a plugin prefix instead of `/name`.
 
-For a **new project only**, run `bash install.sh --templates /path/to/private/starter`. This seeds private blank forms under the specified directory, not a new global policy. Use [project.md](templates/project.md) to capture commands and overrides, then point your project's agent instructions at it. Existing projects keep their tracker and conventions. Never copy private project reports into this bundle.
+## Commands
 
-## From idea to closure
+| Command | Purpose |
+| --- | --- |
+| /setup-workflow | Once per repo: create the private `.local/` folder with your conventions and delegation rules |
+| /grill-me | Discuss the idea, challenge assumptions, settle decisions |
+| /write-spec | Write what we are building, why, and the decisions made |
+| /split-work | Break the spec into work packages (WP-01…) with blocking edges; offers milestones for bigger features |
+| /review-work | Optional, mainly UI: find gaps before building |
+| /implement | Build one work package, the ready set, or a milestone; sequential or parallel |
+| /qa | Optional, mainly UI: test the running product |
+| /close-feature | Confirm open items with the owner, capture lessons, archive |
+| /what-now | Anytime: where things stand and the next command |
+| /migrate-workflow | Temporary: move work from `.scratch/`, Spec Kit, OpenSpec, GSD and others into `.local/` |
 
-| Session | Command | Exit condition |
-| --- | --- | --- |
-| Plan | /grill-me | Decisions and non-goals confirmed by owner |
-| Plan, optional | /prototype | One uncertain design or state question answered |
-| Plan | /to-spec | User outcomes and test surfaces agreed |
-| Plan | /to-tickets | Approved vertical slices with blockers |
-| Plan, optional | /to-milestones | Flat, verifiable groups on non-production branches |
-| Review, optional | /review-tickets pairing all | Only when I ask, mainly for UI work: gaps raised, I decide which to fix |
-| Implementation | /implement | One ticket, active milestone or ready tickets; sequential or isolated parallel work |
-| QA, optional | /qa pairing M1 | Only when I ask, mainly for UI work: runtime checks of what was built |
-| Owner | Approve or send back | My approval permits milestone integration; QA is not required |
-| Owner-directed closure | /close-feature pairing | Open items confirmed with me (done, drop or move), feature closed per tracker, no release |
+Support skills used inside the flow: tdd, code-review, codebase-design, prototype.
 
-Replace pairing with your feature slug. Without milestones, use /implement 04 or /implement for the ready set. With milestones repeat for each approved increment; do not start the next automatically. Agents ask me when evidence is missing instead of blocking. No agent merges or pushes to production.
+How much to use:
 
-Implementation uses [tdd](skills/tdd/SKILL.md), [code-review](skills/code-review/SKILL.md) and, when interface design is in question, [codebase-design](skills/codebase-design/SKILL.md). Optional review challenges the plan; code review checks the diff; optional QA operates the actual product. These are instructions for agents, not automated branch protections.
+- **Small fix:** just implement and run the repo's check.
+- **Medium feature:** /grill-me → /write-spec → /split-work → /implement → /close-feature.
+- **Large feature:** the same, with milestones and the optional reviews.
 
-## Sources
+## Files
 
-Planning, prototyping, TDD, module design and two-axis code review adapt [Matt Pocock's skills](https://github.com/mattpocock/skills) from the local skill set ([MIT notice](LICENSE.mattpocock)). The optional review and QA combine [cognitive walkthroughs](https://www.nngroup.com/articles/cognitive-walkthroughs/), [Spec Kit](https://github.com/github/spec-kit) requirements checks, [Impeccable](https://github.com/pbakaus/impeccable) critique, Break UI's realistic boundary data and [Callstack's exploratory testing approach](https://github.com/callstack/agent-device). They do not require installing those skill suites.
+```text
+.local/                     # private, excluded from Git
+├── conventions.md          # coding rules, adapted per repo
+├── delegation.md           # lead and worker rules
+├── glossary.md             # optional
+├── lessons.md              # one line per lesson
+├── features/<feature>/
+│   ├── spec.md
+│   ├── work-packages/NN-slug.md
+│   └── milestones.md       # optional
+└── archive/<feature>/
+```
+
+[conventions.md](conventions.md) and [delegation.md](delegation.md) here are the master copies; /setup-workflow copies them into each repo. [ui-checks.md](ui-checks.md) guides the optional review and QA of screens.
+
+## Credits
+
+Planning, prototyping, TDD, module design, vertical slicing and two-axis code review come from [Matt Pocock's skills](https://github.com/mattpocock/skills) ([MIT notice](LICENSE.mattpocock)). The lessons step and the /what-now routing take ideas from [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin). The optional review and QA draw on [cognitive walkthroughs](https://www.nngroup.com/articles/cognitive-walkthroughs/), [Spec Kit](https://github.com/github/spec-kit), [Impeccable](https://github.com/pbakaus/impeccable) and [Callstack's exploratory testing](https://github.com/callstack/agent-device). None of these need to be installed.

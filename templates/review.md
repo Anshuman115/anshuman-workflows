@@ -1,8 +1,8 @@
-# Ticket review (optional record)
+# Work package review (optional record)
 
-Feature / scope / spec and design versions / ticket revisions:
+Feature / scope / spec and design versions / work package revisions:
 
-| User outcome | Ticket IDs | Missing journey or contradiction | Severity | Proposed observable criterion | Owner decision |
+| User outcome | Work package IDs | Missing journey or contradiction | Severity | Proposed observable criterion | Owner decision |
 | --- | --- | --- | --- | --- | --- |
 
 Dependency or scope changes:

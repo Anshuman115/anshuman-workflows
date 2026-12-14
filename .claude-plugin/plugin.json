@@ -1,7 +1,7 @@
 {
   "name": "anshuman-workflows",
-  "version": "1.1.0",
-  "description": "Feature planning, delegated implementation, optional ticket review and QA, and owner-confirmed closure.",
+  "version": "2.0.0",
+  "description": "Feature planning in work packages, delegated implementation, optional review and QA, and owner-confirmed closure.",
   "author": {
     "name": "Anshuman Tripathy",
     "url": "https://github.com/Anshuman115"

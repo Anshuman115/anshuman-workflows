@@ -1,7 +1,6 @@
-# Ticket number and outcome
+# WP-NN: <outcome>
 
-Status: needs-info
-Execution: open
+Status: open
 Blocked by: none
 
 ## What to build

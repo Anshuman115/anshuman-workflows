@@ -1,4 +1,4 @@
-# Ticket review
+# Ticket review (optional record)
 
 Feature / scope / spec and design versions / ticket revisions:
 
@@ -6,5 +6,5 @@ Feature / scope / spec and design versions / ticket revisions:
 | --- | --- | --- | --- | --- | --- |
 
 Dependency or scope changes:
-Blocking decisions and affected IDs:
-Verdict (READY or BLOCKED), date and next command:
+Owner decisions (fix, accept risk, ignore) and affected IDs:
+Date and next step:

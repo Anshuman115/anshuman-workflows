@@ -1,6 +1,6 @@
 # Anshuman Workflows
 
-How I take a feature from an idea to an accepted, archived result. The skills are entry points. [Delegation](delegation.md) controls who does the work, [conventions](conventions.md) define the handoffs, [UI checks](ui-checks.md) define what review and QA prove for each screen state, and [templates](templates/) carry decisions and evidence between fresh chats.
+How I take a feature from an idea to an accepted, archived result. The skills are entry points. [Delegation](delegation.md) controls who does the work, [conventions](conventions.md) define the handoffs, [UI checks](ui-checks.md) guide the optional review and QA of screen states, and [templates](templates/) carry decisions between chats.
 
 ## Install
 
@@ -29,17 +29,16 @@ For a **new project only**, run `bash install.sh --templates /path/to/private/st
 | Plan | /to-spec | User outcomes and test surfaces agreed |
 | Plan | /to-tickets | Approved vertical slices with blockers |
 | Plan, optional | /to-milestones | Flat, verifiable groups on non-production branches |
-| Fresh review | /review-tickets pairing all | Missing journeys and unclear decisions resolved for the scope |
-| Separate implementation | /implement | One ticket, active milestone or ready tickets; sequential or isolated parallel work |
-| Fresh QA | /qa pairing M1 | Independent runtime evidence for implemented work and affected prior journeys |
-| Owner | Approve or send back | Only a current QA pass plus approval permits milestone integration |
-| Fresh final QA | /qa pairing final | Complete integrated feature checked at the revision being closed |
-| Owner-directed closure | /close-feature pairing | Evidence reconciled, feature closed per tracker, no release |
+| Review, optional | /review-tickets pairing all | Only when I ask, mainly for UI work: gaps raised, I decide which to fix |
+| Implementation | /implement | One ticket, active milestone or ready tickets; sequential or isolated parallel work |
+| QA, optional | /qa pairing M1 | Only when I ask, mainly for UI work: runtime checks of what was built |
+| Owner | Approve or send back | My approval permits milestone integration; QA is not required |
+| Owner-directed closure | /close-feature pairing | Open items confirmed with me (done, drop or move), feature closed per tracker, no release |
 
-Replace pairing with your feature slug. Without milestones, use /implement 04 or /implement for the ready set, then /qa pairing 04 or /qa pairing implemented. Repeat implementation and fresh QA on failures. With milestones repeat for each approved increment; do not start the next automatically. No agent merges or pushes to production.
+Replace pairing with your feature slug. Without milestones, use /implement 04 or /implement for the ready set. With milestones repeat for each approved increment; do not start the next automatically. Agents ask me when evidence is missing instead of blocking. No agent merges or pushes to production.
 
-Implementation uses [tdd](skills/tdd/SKILL.md), [code-review](skills/code-review/SKILL.md) and, when interface design is in question, [codebase-design](skills/codebase-design/SKILL.md). Review challenges the plan itself; code review checks the diff; QA operates the actual product. These are instructions for agents, not automated branch protections.
+Implementation uses [tdd](skills/tdd/SKILL.md), [code-review](skills/code-review/SKILL.md) and, when interface design is in question, [codebase-design](skills/codebase-design/SKILL.md). Optional review challenges the plan; code review checks the diff; optional QA operates the actual product. These are instructions for agents, not automated branch protections.
 
 ## Sources
 
-Planning, prototyping, TDD, module design and two-axis code review adapt [Matt Pocock's skills](https://github.com/mattpocock/skills) from the local skill set ([MIT notice](LICENSE.mattpocock)). The independent review and QA combine [cognitive walkthroughs](https://www.nngroup.com/articles/cognitive-walkthroughs/), [Spec Kit](https://github.com/github/spec-kit) requirements checks, [Impeccable](https://github.com/pbakaus/impeccable) critique, Break UI's realistic boundary data and [Callstack's exploratory testing approach](https://github.com/callstack/agent-device). They do not require installing those skill suites.
+Planning, prototyping, TDD, module design and two-axis code review adapt [Matt Pocock's skills](https://github.com/mattpocock/skills) from the local skill set ([MIT notice](LICENSE.mattpocock)). The optional review and QA combine [cognitive walkthroughs](https://www.nngroup.com/articles/cognitive-walkthroughs/), [Spec Kit](https://github.com/github/spec-kit) requirements checks, [Impeccable](https://github.com/pbakaus/impeccable) critique, Break UI's realistic boundary data and [Callstack's exploratory testing approach](https://github.com/callstack/agent-device). They do not require installing those skill suites.

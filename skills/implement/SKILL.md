@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Unified ticket and milestone implementation workflow. Automatically adapts when `milestones.md` is present, keeps parallel ticket work isolated on sequential short-lived milestone branches, stops at every milestone for explicit owner approval, and never touches production `main`.
 
-Read ../../conventions.md and ../../delegation.md relative to the real skill directory. Start in a separate implementation session. Require a current /review-tickets handoff for the requested scope; unresolved blockers or changed requirements go back for review. Use the project's checkout mechanism wherever this skill says worktree. Only perform Git writes permitted by the owner and repository.
+Read ../../conventions.md and ../../delegation.md relative to the real skill directory. Implementation may run in the planning chat or a new one, as the owner prefers. /review-tickets is optional and never a precondition; if a ticket is unclear or blocked, ask the owner instead of stopping. Use the project's checkout mechanism wherever this skill says worktree. Only perform Git writes permitted by the owner and repository.
 
 ## Iron Laws (No Exceptions)
 
@@ -29,7 +29,7 @@ Read ../../conventions.md and ../../delegation.md relative to the real skill dir
 1. Fetch the ticket and state its title.
 2. **If `milestones.md` exists:** Check whether `<ticket>` belongs to the currently `active` (or `changes-requested`) milestone.
    - If `<ticket>` is **outside** the active milestone, or the active milestone is `awaiting-review`: **STOP and warn the user.** Ask whether to run it on its own branch off `base_branch` (never touching `<milestone_branch>`) or pick a ticket inside the active milestone instead.
-3. Check blockers, claim the ticket, use `tdd` at agreed seams in isolation, run scoped checks and `code-review`, then integrate per tracker rules. If this completes the active milestone, apply Mode B step 6. Otherwise hand off the implemented ticket and revision to fresh /qa. Never mark this as owner approval.
+3. Check blockers, claim the ticket, use `tdd` at agreed seams in isolation, run scoped checks and `code-review`, then integrate per tracker rules. If this completes the active milestone, apply Mode B step 6. Otherwise report what was done and the revision, and let the owner decide what's next. Never mark this as owner approval.
 
 ### Mode B — No ticket passed AND `milestones.md` exists (Milestone Mode)
 1. **Report status first (before asking or coding):**
@@ -52,20 +52,19 @@ Read ../../conventions.md and ../../delegation.md relative to the real skill dir
    - **Independent ready tickets in parallel subagents** (respecting `Blocked by`)
 3. Execute with isolated ticket worktrees, `tdd`, tests, and `code-review`, landing reviewed tickets onto the feature/integration branch (never `main`). Clean up ticket worktrees when done.
 
-## Step 3: Pause, Verification, and Approval Gate (Milestone Mode)
+## Step 3: Pause and Approval Gate (Milestone Mode)
 
-At every implementation stop (A, B or C), hand off feature, implemented ticket IDs, integration/build revision, start command and isolated environment requirements. Do not supply a click script or ask this session to certify its own work. Request `/qa <feature> <ticket|M#|implemented>` in a new chat. Without milestones, fix failures and repeat QA before requesting acceptance; final QA is still required for closure.
+At every implementation stop (A, B or C), report the feature, implemented ticket IDs, revision, the checks you ran and anything you could not verify. For checks that need the owner (a device, an account, a manual step), ask them to run or confirm them, or to skip them. /qa is optional: run it only if the owner asks, in this chat or a new one.
 
 At `awaiting-review`:
-- **Failed or owner sends back:** Record `changes-requested`, fix only reported failures on this milestone, rerun affected checks and return to `awaiting-review` for fresh QA.
-- **Missing, blocked or stale QA:** Stop. Even an owner message approving an older revision cannot clear this gate. No merge or next milestone.
-- **Passing independent QA at the current clean milestone HEAD:** Show the evidence and ask for explicit owner approval. QA is not approval.
-- **On explicit owner `"approved"` / `"yes, merge"` for that verified revision:**
-  1. Update `milestones.md`: mark status `approved`, record approval date + verified tag/SHA (and, for a shared milestone, the other repo's tested commit).
+- **Owner sends back or a check failed:** Record `changes-requested`, fix only the reported problems on this milestone, rerun affected checks and return to `awaiting-review`.
+- **Ask the owner to approve** the current milestone revision, with a short summary of what was checked and what wasn't. Their approval is enough; QA is not required.
+- **On explicit owner `"approved"` / `"yes, merge"`:**
+  1. Update `milestones.md`: mark status `approved`, record approval date + approved SHA (and, for a shared milestone, the other repo's commit).
   2. Merge `<milestone_branch>` into `<base_branch>` with `--no-ff` (sanitized summary in commit message; **never `main`/`master`**).
   3. Create an annotated Git tag on `<base_branch>` (e.g. `<milestone_branch>`).
   4. Delete `<milestone_branch>` and clean up ticket worktrees.
-  5. Flip the next milestone to `active` (if any) and **stop to confirm** before starting it. After the last integration request `/qa <feature> final` in a fresh chat, then owner-directed `/close-feature`.
+  5. Flip the next milestone to `active` (if any) and **stop to confirm** before starting it. After the last integration the owner can run `/close-feature`; a final /qa is optional.
 
 **Cross-repo rule:** Operate only on the current repository. Never read another repo's private tracker or merge another repo's branch automatically.
 

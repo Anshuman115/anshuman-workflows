@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Group existing tickets into **flat, user-verifiable product milestones** (`M1`, `M2`, `M3`...) recorded in one `milestones.md` file alongside `spec.md` / `issues/`.
 
-Read ../../conventions.md relative to the real skill directory. Reject missing IDs, duplicate membership and dependency cycles. After planning, hand off to /review-tickets in a fresh session.
+Read ../../conventions.md relative to the real skill directory. Reject missing IDs, duplicate membership and dependency cycles. After planning, the owner can start /implement; /review-tickets is optional.
 
 ## Hard Rules (No Exceptions)
 
@@ -34,7 +34,7 @@ Read ../../conventions.md relative to the real skill directory. Reject missing I
 ### 3. Partition Tickets and Validate the DAG
 Read all tickets without editing them:
 - **Already resolved:** Put in `Completed Prior to Milestones`.
-- **Evidence-blocked / `needs-info` / deferred / final all-spec gates:** Park in later milestones or `Parked / Needs Evidence` so they never block an early usable checkpoint, and partial checkpoints never imply the full spec is complete.
+- **`needs-info` / deferred / waiting on the owner:** Park in later milestones or `Parked / Needs Owner` so they never block an early usable checkpoint. Ask the owner about them rather than waiting for evidence.
 - **Open / in-flight tickets:** Group into flat, user-facing milestones where each stop lets the owner review a clean cumulative diff (`git diff <base_branch>...<milestone_branch>`) and verify a real working increment.
 - **Dependency validation (mandatory):** For every ticket `T` in milestone `Mk`, every ticket in `T`'s `Blocked by` must be already resolved or in `M1..Mk`—never in `M(k+1)` or later. Surface any boundary conflict to the user to resolve (pull blocker earlier or move `T` later).
 
@@ -42,7 +42,7 @@ Read all tickets without editing them:
 Present a concise summary before writing:
 - `base_branch` and milestone branch naming
 - Flat milestone table: ID, user-facing goal, ticket IDs, branch name, verification check
-- `Completed Prior to Milestones`, `Parked / Needs Evidence`, and any dependency boundary conflicts
+- `Completed Prior to Milestones`, `Parked / Needs Owner`, and any dependency boundary conflicts
 
 Iterate until approved.
 
@@ -58,19 +58,19 @@ protected_branch: main   # never merge or push
 - Start new tickets ONLY from the `active` milestone on its milestone branch.
 - Warn and keep off the milestone branch if asked to run a ticket outside `active`.
 - When active tickets finish, set `awaiting-review` and STOP. Never auto-start the next milestone.
-- Require independent /qa on the current milestone revision and explicit owner approval before merging into the integration branch. Never merge into `main`/`master`.
+- Require explicit owner approval of the current milestone revision before merging into the integration branch. /qa is optional, only if the owner asks. Never merge into `main`/`master`.
 
 ## Completed Prior to Milestones
 - <ticket IDs already resolved before adopting milestones, or "None">
 
-## Parked / Needs Evidence
-- <ticket IDs blocked on evidence/needs-info or final full-spec gates, with 1-line reason>
+## Parked / Needs Owner
+- <ticket IDs waiting on an owner answer, needs-info or deferred, with 1-line reason>
 
 ## M1: <Short User-Facing Goal>
 - **Status:** active
 - **Branch:** <prefix>-m1
 - **Tickets:** <comma-separated ticket IDs only — statuses stay in ticket files>
-- **Verify:** <Starting state, real action, observable outcome, failure/recovery and affected earlier journeys for independent QA>
+- **Verify:** <Starting state, real action and observable outcome the owner (or optional /qa) can check>
 - **Approval:** *(pending)* <at close: date + tested SHA; for a shared milestone also the other repo's tested commit>
 ```
 

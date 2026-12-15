@@ -15,7 +15,7 @@ Prefer, in this order:
 3. **A stronger mid-cost model** (Sol, Sonnet) for a bounded hard slice, when the owner has authorized it.
 4. **Opus**, only with explicit approval for that assignment.
 
-Before the first wave of a session, list the free models available right now that are not rated below, and ask once: “These free models are available: <names>. Which are capable enough for <kind of work>? Default: <cheap model>.” Use the ones the owner names first for that kind of work, and don't ask again this session. Never use an unrated free model for real work; ask instead. If a selected worker disappears, report it and fall back one step; never substitute silently.
+Before the first wave of a session, list the free models available right now that are not rated below, and ask once: “These free models are available: <names>. Which are capable enough for <kind of work>? Default: <cheap model>.” Use the ones the owner names first for that kind of work, and don't ask again this session. Never use an unrated free model for real work; ask instead. If a selected worker disappears or hits a usage limit, report it and fall back one step without retrying; never substitute silently.
 
 Capability ratings carry across sessions as lines in this list. Availability does not: check it again each session.
 

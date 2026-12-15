@@ -10,7 +10,7 @@ Read `.local/conventions.md` if present, else ../../conventions.md relative to t
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Read `.local/lessons.md` and `.local/glossary.md` if present. Use the project's domain glossary vocabulary throughout the spec, and respect decisions already recorded in earlier specs.
+1. Explore the repo to understand the current state of the codebase, if you haven't already. Read `.local/lessons.md`, `.local/glossary.md` and any existing `docs/adr/` (read only) if present. Use the project's domain glossary vocabulary throughout the spec, and respect decisions already recorded in earlier specs.
 
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 

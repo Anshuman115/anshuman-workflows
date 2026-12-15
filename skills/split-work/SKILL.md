@@ -8,11 +8,11 @@ disable-model-invocation: true
 
 Break a spec, plan or conversation into **work packages** (WP-01, WP-02, …): tracer-bullet vertical slices, each sized for one fresh agent session, each declaring the work packages that **block** it. Then, for larger features, offer milestones.
 
-Read `.local/conventions.md` if present, else ../../conventions.md relative to this skill's real directory. Read `.local/lessons.md` and `.local/glossary.md` if present. Give each work package observable normal, boundary and recovery criteria and the public surface to exercise. Include handoffs between work packages.
+Read `.local/conventions.md` if present, else ../../conventions.md relative to this skill's real directory. Read `.local/lessons.md`, `.local/glossary.md` and any existing `docs/adr/` if present (read only). Give each work package observable normal, boundary and recovery criteria and the public surface to exercise. Include handoffs between work packages.
 
 ## 1. Gather context
 
-Work from the conversation. If the owner names a feature or spec path, read `.local/features/<feature>/spec.md` in full.
+Work from the conversation. If the owner names a feature or spec path, read `.local/features/<feature>/spec.md` in full. If the owner gives an external issue number or URL, read its full body and comments. Never close or edit that external issue.
 
 ## 2. Explore the codebase
 
@@ -33,7 +33,7 @@ Give each work package its **blocking edges**: the work packages that must finis
 
 **Parallel safety.** Two work packages that write the same files, schema, migration, registry, generated output or shared state cannot run side by side. Make one block the other, or merge them.
 
-**Wide refactors are the exception to vertical slicing.** A wide refactor is one mechanical change (rename a column, retype a shared symbol) that breaks many call sites at once. Sequence it as **expand–contract**: expand (add the new form beside the old), migrate call sites in batches (each batch its own work package, blocked by the expand), then contract (delete the old form, blocked by every batch).
+**Wide refactors are the exception to vertical slicing.** A wide refactor is one mechanical change (rename a column, retype a shared symbol) that breaks many call sites at once. Sequence it as **expand–contract**: expand (add the new form beside the old), migrate call sites in batches sized by blast radius (per package or directory; each batch its own work package, blocked by the expand; checks stay green because the old form still exists), then contract (delete the old form, blocked by every batch). If the batches cannot stay green alone, they share one integration branch and all block a final integrate-and-verify work package.
 
 ## 4. Check with the owner
 
@@ -70,11 +70,15 @@ Work packages stay local. If the feature has an external issue (Jira, GitHub), l
 
 With five work packages or fewer, do not suggest milestones. With more, propose a grouping in one line, for example: "9 work packages. Group into M1 (WP-01 to WP-04, telemetry reaches Loki) and M2 (WP-05 to WP-09, survives outages)?" Write milestones only if the owner agrees or asks.
 
+Before writing, check `git branch --show-current` and whether `milestones.md` already exists. Show the owner the table (ID, goal, work packages, branch, Verify) plus done and parked work packages, and write it only after they approve.
+
 Rules:
 - Flat milestones only: M1, M2, M3. No M1a or M1.1.
 - A milestone ends where the owner can see or test something meaningful.
-- Every work package in Mk has its blockers done or in M1..Mk, never later.
-- Each work package belongs to exactly one milestone. Grouping lives only in `milestones.md`; never add a milestone field to work package files.
+- Every work package in Mk has its blockers done or in M1..Mk, never later. Reject missing IDs and dependency cycles.
+- Each work package belongs to exactly one milestone. Grouping lives only in `milestones.md`, which holds IDs only: never copy statuses into it and never add a milestone field to work package files.
+- Already-done work packages go under "Done before milestones" and are never rescheduled. Work packages waiting on the owner go under "Parked" so they never block an early milestone.
+- A feature spanning two repos starts from one shared milestone table the owner approves once (ID, user outcome, server routes that go live, joint check). Copy it as-is into each repo's `milestones.md` and list only this repo's work packages under each row. No table yet? Ask the owner for it.
 - Never use `main` or `master` as base branch. If on one of them, ask the owner for the integration branch name.
 - On a rerun, never change a milestone marked `approved`.
 
@@ -83,6 +87,12 @@ Rules:
 ```markdown
 # Milestones: <feature>
 base_branch: <integration-branch>
+
+## Done before milestones
+- <WP IDs or "None">
+
+## Parked
+- <WP IDs waiting on the owner, with a one-line reason, or "None">
 
 ## M1: <user-facing goal>
 - **Status:** active

@@ -30,6 +30,7 @@ Read `.local/conventions.md` if present, else ../../conventions.md relative to t
 - Set the work package's `Status` to `claimed` when work starts and `done` when it is integrated.
 - Before marking a work package done, check the result against the spec outcomes it serves, not only its checklist. Stubbed or unwired code that passes tests is not done.
 - If a finding changes a later work package (scope, interface, order), update that work package file and tell the owner in one line.
+- After each integration, recheck `Blocked by` across the remaining work packages and start the newly ready ones.
 
 ## Step 2: Choose Execution Mode
 
@@ -50,7 +51,7 @@ Read `.local/conventions.md` if present, else ../../conventions.md relative to t
    - **Pick a specific work package** inside the active milestone
 4. Ensure `<milestone_branch>` exists (branched off `base_branch`). Keep subagent handoffs sparse via context pointers (spec, work package path, prior commits).
 5. For each work package: build with `tdd` in its isolated checkout, rebase/merge latest `<milestone_branch>` tip into the work package branch, verify tests, then merge reviewed work package into `<milestone_branch>`. For `changes-requested`, fix **only** the reported failure—never pull in next-milestone work packages.
-6. When all work packages in the active milestone are resolved: run the full test suite and `code-review` skill on `<milestone_branch>`, fix any review issues on `<milestone_branch>`, set milestone status to `awaiting-review`, and **STOP** with a short chat summary (scope done, tests run, and `git diff <base_branch>...<milestone_branch>` command).
+6. When all work packages in the active milestone are resolved: run the full test suite and `code-review` skill on `<milestone_branch>`, fix the review issues on `<milestone_branch>` in one fresh worker, set milestone status to `awaiting-review`, and **STOP** with a short chat summary (scope done, tests run, and `git diff <base_branch>...<milestone_branch>` command).
 
 ### Mode C — No work package passed AND NO `milestones.md` exists
 1. Ensure you are on a feature/integration branch (never `main`/`master`).

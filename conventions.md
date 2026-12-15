@@ -15,7 +15,8 @@ Everything private sits in `.local/` at the repository root, excluded through `.
 ├── features/<feature>/
 │   ├── spec.md           # what, why, decisions and rationale
 │   ├── work-packages/NN-slug.md
-│   └── milestones.md     # optional
+│   ├── milestones.md     # optional
+│   └── notes/            # optional reports and evidence
 └── archive/<feature>/    # closed features, listed in archive/index.md
 ```
 
@@ -40,6 +41,7 @@ A work package has one `Status` (`open`, `claimed`, `done`, `dropped`) and a `Bl
 - Few comments. Add one only where the next reader needs it: a non-obvious decision, a platform or vendor quirk, or an organization-specific rule. Keep existing section headers.
 - Use the project's existing terms; do not rename things that were not part of the request.
 - Prefer maintained packages over new infrastructure; name the dependency and why.
+- Keep the existing architecture and one source of truth for each rule or setting. Follow the approved design; ask before changing visual behavior.
 - Verify real user-visible effects, not wiring. Keep tests deterministic and cover recovery as well as success. Add tests only when the owner asks or an edge case needs one. Never weaken a check to pass.
 - Report what ran, what failed and what is unverified.
 

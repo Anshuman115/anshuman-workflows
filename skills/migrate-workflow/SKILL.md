@@ -36,7 +36,7 @@ Show the owner one table: source, features found, tracked or private, and the pr
 | --- | --- |
 | Feature spec, PRD, proposal | `.local/features/<feature>/spec.md`. Keep the text. Append plan or design documents under `## Implementation decisions`, and any ADR that belongs to the feature under `## Decisions and rationale`. |
 | Ticket, issue, story, task file | `.local/features/<feature>/work-packages/NN-slug.md`, keeping its number, title, body, checkboxes, comments and `Blocked by`. Rename the heading to `WP-NN`. |
-| One `tasks.md` checklist | Keep it as `.local/features/<feature>/tasks-original.md`. Split it into work packages only if the owner asks (then use /split-work). |
+| One `tasks.md` checklist | Keep it as `.local/features/<feature>/notes/tasks-original.md`. Split it into work packages only if the owner asks (then use /split-work). |
 | Old status fields | One `Status:` line: resolved, closed or complete → `done`; claimed or in progress → `claimed`; wontfix → `dropped`; everything else → `open`. Remove triage and execution lines. In an archived feature nothing stays `open` or `claimed`: read the spec's closing notes and use `done` for delivered work, `dropped` for work closed without it. |
 | `milestones.md` | Copy as is. Replace "Tickets:" with "Work packages:" and ticket IDs with WP IDs. Keep approvals and SHAs. |
 | QA or review reports, evidence | Keep next to the feature, under `.local/features/<feature>/notes/`. |

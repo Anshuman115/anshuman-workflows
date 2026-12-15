@@ -1,4 +1,4 @@
 # Glossary
 
-| Term | Meaning | Owner | Source |
-| --- | --- | --- | --- |
+| Term | Meaning | Avoid |
+| --- | --- | --- |

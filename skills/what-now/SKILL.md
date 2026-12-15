@@ -28,6 +28,8 @@ Next: /implement WP-04 — <one-line reason>
 
 Keep it to these lines. Mention one alternative only when it is a real choice.
 
+If a phase just ended, add one line on where to run the next step: stay in this chat when the next step needs this chat's reasoning (grill-me to write-spec is the usual case); start a fresh chat when none of it matters any more; write a handoff only when the work moves to another repo, harness or person.
+
 ## 3. Pick the next command
 
 | Situation | Next |

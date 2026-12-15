@@ -6,19 +6,18 @@ The owner chooses scope, product behavior, release and cost exceptions. The lead
 
 Cheap workers save real money; use them by default. They are workers, not thinkers: give them exact steps, exact values, file names and examples, never product decisions.
 
-## Default to DeepSeek
+## Choosing a worker
 
-Check the live roster and owner corrections before each wave. Never carry free-worker choices across sessions. Apply the first matching rule:
+Prefer, in this order:
 
-| Situation | Action |
-| --- | --- |
-| Owner requested DeepSeek, or confirmed no free workers available | Use DeepSeek directly |
-| Selected worker disappeared | Report it and revert to DeepSeek; no silent substitution |
-| Owner already answered for this task class this session | Use only an available worker the owner selected **and** rated equal or better than DeepSeek. Weaker, unrated, skipped or uncertain: DeepSeek. Don't ask again. |
-| Roster unknown | Ask and wait: “Which free workers are available now, and which do you rate equal to or better than DeepSeek for this work? Default: DeepSeek.” |
-| First dispatch with free candidates | List their current names. Ask and wait: “Which of these, if any, do you rate equal to or better than DeepSeek for this work and want me to use? Default: DeepSeek.” |
+1. **A free, capable model.** Free promotions and free tiers come and go; check what the harness offers now (for example model names ending in `:free`). Free alone never makes a model capable.
+2. **A cheap, capable model.** For example DeepSeek V4.1 Flash at high effort: very cheap and fast, but a worker, not a thinker. Give it exact steps.
+3. **A stronger mid-cost model** (Sol, Sonnet) for a bounded hard slice, when the owner has authorized it.
+4. **Opus**, only with explicit approval for that assignment.
 
-Apply the same comparison before using a new candidate. Free access alone never qualifies a worker.
+Before the first wave of a session, list the free models available right now and ask once: “These free models are available: <names>. Which are capable enough for <kind of work>? Default: <cheap model>.” Use the ones the owner names first for that kind of work, and don't ask again this session. Never use an unrated free model for real work; ask instead. If a selected worker disappears, report it and fall back one step; never substitute silently.
+
+Capability ratings carry across sessions as lines in `.local/delegation.md` (for example “subq-savant (free): fine for mechanical edits, not for Gradle errors”). Availability does not: check it again each session.
 
 ## Learned routing
 
@@ -27,7 +26,7 @@ When a worker fails or has to be escalated, the lead adds one line to `.local/de
 | Work | Default route |
 | --- | --- |
 | Tiny edit or decision dependent on chat context | Lead handles inline |
-| Routine delegation, including mechanical work | DeepSeek, high effort where available (OMP: subagent-ds), unless the owner selected a qualifying free worker above |
+| Routine delegation, including mechanical work | A free model the owner rated capable; otherwise DeepSeek Flash, high effort (OMP: subagent-ds) |
 | Complex investigation, concurrency or repeated failure | Lead resolves ambiguity; use Sol or Sonnet for a bounded hard slice when authorized |
 | Exceptional Opus worker | Explain why, name scope and count, wait for explicit approval for that assignment |
 

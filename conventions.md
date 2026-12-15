@@ -30,6 +30,8 @@ A work package has one `Status` (`open`, `claimed`, `done`, `dropped`) and a `Bl
 - A fresh chat is preferred for /review-work and /qa, not required. In the same chat, say the check is not independent and carry on.
 - Ask, don't block. When evidence for a criterion is missing, ask the owner: done, drop or move? Record the answer with the date and carry on. The owner's word is enough to tick, approve or close. Never demand proof.
 - Closing is not deploying.
+- Production is read-only by default. Show the exact query, URL or command first and run it only after the owner says yes, one at a time. The owner makes production writes.
+- For UI work, show a mockup or prototype with dummy data before building it.
 
 ## Code
 
@@ -45,6 +47,7 @@ A work package has one `Status` (`open`, `claimed`, `done`, `dropped`) and a `Bl
 
 - Commit messages: one plain line, no `Co-Authored-By`.
 - Commit or push only when the owner asks. Preserve changes you did not make.
+- When reporting, say what is committed, what is pushed, and on which branch.
 - Never merge or push to `main` or `master`. Use a non-production integration branch. Owner approval covers the milestone revision shown, never a production release.
 
 Follow [delegation.md](delegation.md) for every handoff to another model.

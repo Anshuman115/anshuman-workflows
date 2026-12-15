@@ -15,9 +15,12 @@ Prefer, in this order:
 3. **A stronger mid-cost model** (Sol, Sonnet) for a bounded hard slice, when the owner has authorized it.
 4. **Opus**, only with explicit approval for that assignment.
 
-Before the first wave of a session, list the free models available right now and ask once: “These free models are available: <names>. Which are capable enough for <kind of work>? Default: <cheap model>.” Use the ones the owner names first for that kind of work, and don't ask again this session. Never use an unrated free model for real work; ask instead. If a selected worker disappears, report it and fall back one step; never substitute silently.
+Before the first wave of a session, list the free models available right now that are not rated below, and ask once: “These free models are available: <names>. Which are capable enough for <kind of work>? Default: <cheap model>.” Use the ones the owner names first for that kind of work, and don't ask again this session. Never use an unrated free model for real work; ask instead. If a selected worker disappears, report it and fall back one step; never substitute silently.
 
-Capability ratings carry across sessions as lines in `.local/delegation.md` (for example “subq-savant (free): fine for mechanical edits, not for Gradle errors”). Availability does not: check it again each session.
+Capability ratings carry across sessions as lines in this list. Availability does not: check it again each session.
+
+- subq-savant-1.4 (free, Bifrost; omp: subagent-subq): decent for basic work such as mechanical edits, searches and summaries.
+- muse-ember-1.1 (free, Bifrost; omp: subagent-muse): decent for basic work such as mechanical edits, searches and summaries.
 
 ## Learned routing
 
@@ -26,7 +29,8 @@ When a worker fails or has to be escalated, the lead adds one line to `.local/de
 | Work | Default route |
 | --- | --- |
 | Tiny edit or decision dependent on chat context | Lead handles inline |
-| Routine delegation, including mechanical work | A free model the owner rated capable; otherwise DeepSeek Flash, high effort (OMP: subagent-ds) |
+| Basic or mechanical work | A rated free model (OMP: subagent-subq, subagent-muse); otherwise DeepSeek Flash, high effort (OMP: subagent-ds) |
+| Routine delegation that needs more care | DeepSeek Flash, high effort (OMP: subagent-ds) |
 | Complex investigation, concurrency or repeated failure | Lead resolves ambiguity; use Sol or Sonnet for a bounded hard slice when authorized |
 | Exceptional Opus worker | Explain why, name scope and count, wait for explicit approval for that assignment |
 

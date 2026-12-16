@@ -52,7 +52,7 @@ Show the owner one table: source, features found, tracked or private, and the pr
 - **Private, untracked sources** (for example `.scratch/`): move them. After the move, remove the old line from `.git/info/exclude` only if nothing is left under it. If a tracked `.gitignore` holds the line, leave it and tell the owner.
 - **Tracked sources**: copy, never move or delete. Ask whether the owner wants the originals removed with `git rm`; if yes, leave that change unstaged-for-commit and tell them. Never commit.
 - Never overwrite an existing file in `.local/`. On a name clash, ask.
-- **Agent instructions**: if a tracked `CLAUDE.md` or `AGENTS.md` points at the old layout, leave it unchanged. Write the correction to a private `CLAUDE.local.md` at the repo root and add it to `.git/info/exclude`; append if it exists. Keep it to one or two lines: name the stale sections, point to `.local/`, and say never to commit it. Claude Code loads `CLAUDE.local.md` after `CLAUDE.md`. Tell the owner other harnesses load it only if configured (for omp, `CLAUDE.local.md` in `contextFiles.extra`).
+- **Agent instructions**: never edit a tracked `CLAUDE.md` or `AGENTS.md`. Write `CLAUDE.local.md` at the repo root from ../../templates/claude-local.md and add it to `.git/info/exclude`; if it exists, add only the missing lines. If the tracked file points at the old layout, add one line naming the stale sections and saying `.local/` replaces them, and keep the file short. Claude Code loads `CLAUDE.local.md` after `CLAUDE.md`. omp loads it when it is listed in `contextFiles.extra`; tell the owner if that is not set.
 
 ## 5. Verify and report
 

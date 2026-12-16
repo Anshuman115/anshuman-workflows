@@ -24,6 +24,8 @@ Create files only when there is something to write. Shared documentation goes to
 
 A work package has one `Status` (`open`, `claimed`, `done`, `dropped`) and a `Blocked by` line. Milestone grouping lives only in `milestones.md`.
 
+`CLAUDE.local.md` at the repository root is the short pointer into this folder: follow `.local/conventions.md` and `.local/delegation.md`, and use /what-now for the next step. /setup-workflow writes it and excludes it from Git.
+
 ## Handoffs
 
 - Read the feature the owner names. If more than one could match, ask.

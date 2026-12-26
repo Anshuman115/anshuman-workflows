@@ -48,7 +48,7 @@ How much to use:
 └── archive/<feature>/
 ```
 
-[conventions.md](conventions.md) and [delegation.md](delegation.md) here are the master copies; /setup-workflow copies them into each repo. [ui-checks.md](ui-checks.md) guides the optional review and QA of screens.
+[conventions.md](conventions.md) and [delegation.md](delegation.md) here are the master copies; /setup-workflow copies them into each repo. [ui-checks.md](ui-checks.md) guides the optional review and QA of screens. [workflow.json](workflow.json) lists the steps in order; my website draws its diagram from it, so update it when a step changes.
 
 ## Credits
 

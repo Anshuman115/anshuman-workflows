@@ -1,0 +1,28 @@
+{
+  "steps": [
+    { "skill": "grill-me", "short": "Settle the decisions", "does": "Discuss the idea, challenge assumptions and agree on the decisions." },
+    { "skill": "write-spec", "short": "Write what and why", "does": "Write what we are building, why, and the decisions made." },
+    { "skill": "split-work", "short": "Make work packages", "does": "Break the spec into work packages, and milestones for bigger features." },
+    { "skill": "review-work", "short": "Find gaps first", "does": "Look for gaps in the plan before building. Mainly for screens.", "optional": true },
+    { "skill": "implement", "short": "Build and check it", "does": "Build one work package, all the ready ones, or a milestone.", "repeats": "Repeats for each work package" },
+    { "skill": "qa", "short": "Test it running", "does": "Test the running product. Mainly for screens.", "optional": true },
+    { "skill": "close-feature", "short": "Confirm and archive", "does": "Confirm open items, write down lessons and archive the feature." }
+  ],
+  "groups": [
+    { "title": "Once per repository", "skills": [
+      { "skill": "setup-workflow", "does": "Create the private .local/ folder with the rules for this repository." }
+    ] },
+    { "title": "Any time", "skills": [
+      { "skill": "what-now", "does": "See where things stand and which command is next." },
+      { "skill": "prototype", "does": "Try an idea with throwaway code." }
+    ] },
+    { "title": "Used while building", "skills": [
+      { "skill": "tdd", "does": "Write the test first, then the code." },
+      { "skill": "code-review", "does": "Check the changes against the rules and the spec." },
+      { "skill": "codebase-design", "does": "Design clear, simple modules." }
+    ] },
+    { "title": "Temporary", "skills": [
+      { "skill": "migrate-workflow", "does": "Move work from an older workflow into .local/." }
+    ] }
+  ]
+}

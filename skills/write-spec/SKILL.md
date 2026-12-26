@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Read `.local/conventions.md` if present, else ../../conventions.md relative to this skill's real directory. Use the project's spec format when present.
+Read `.local/conventions.md` if present, else ../../rules/conventions.md relative to this skill's real directory. Use the project's spec format when present.
 
 ## Process
 

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Review work packages
 
-/review-work <feature> [M# | WP-NN | all] defaults to the whole named feature. Optional: run it only when the owner asks. It pays off mostly on UI work; for backend, device or config work keep it short and focus on gaps that would cause rework. A fresh chat is preferred. If you planned the work in this context, say the review is not independent and carry on. Read `.local/conventions.md` if present, else ../../conventions.md relative to this skill's real directory. Read `.local/delegation.md` if present, else ../../delegation.md relative to this skill's real directory before any dispatch.
+/review-work <feature> [M# | WP-NN | all] defaults to the whole named feature. Optional: run it only when the owner asks. It pays off mostly on UI work; for backend, device or config work keep it short and focus on gaps that would cause rework. A fresh chat is preferred. If you planned the work in this context, say the review is not independent and carry on. Read `.local/conventions.md` if present, else ../../rules/conventions.md relative to this skill's real directory. Read `.local/delegation.md` if present, else ../../rules/delegation.md relative to this skill's real directory before any dispatch.
 
 ## Challenge the plan
 

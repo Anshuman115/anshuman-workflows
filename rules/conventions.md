@@ -10,6 +10,7 @@ Everything private sits in `.local/` at the repository root, excluded through `.
 .local/
 ├── conventions.md        # this file, adapted for the repo
 ├── delegation.md         # model and worker rules
+├── <other rules>.md      # any other shared rule file
 ├── glossary.md           # optional project terms
 ├── lessons.md            # one line per lesson
 ├── features/<feature>/
@@ -24,7 +25,7 @@ Create files only when there is something to write. Shared documentation goes to
 
 A work package has one `Status` (`open`, `claimed`, `done`, `dropped`) and a `Blocked by` line. Milestone grouping lives only in `milestones.md`.
 
-`CLAUDE.local.md` at the repository root is the short pointer into this folder: follow `.local/conventions.md` and `.local/delegation.md`, and use /what-now for the next step. /setup-workflow writes it and excludes it from Git.
+`CLAUDE.local.md` at the repository root is the short pointer into this folder: follow `.local/conventions.md`, `.local/delegation.md` and any other rule file it names, and use /what-now for the next step. /setup-workflow writes it and excludes it from Git.
 
 ## Handoffs
 

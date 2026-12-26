@@ -10,7 +10,7 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
 
-Read `.local/conventions.md` and `.local/delegation.md` if present, else ../../conventions.md and ../../delegation.md relative to the real skill directory. Find the spec under `.local/features/`. If delegation is unavailable or disallowed, perform both passes separately inline and disclose the lack of independence. Review workers never dispatch further workers.
+Read `.local/conventions.md` and `.local/delegation.md` if present, else ../../rules/conventions.md and ../../rules/delegation.md relative to the real skill directory. Find the spec under `.local/features/`. If delegation is unavailable or disallowed, perform both passes separately inline and disclose the lack of independence. Review workers never dispatch further workers.
 
 ## Process
 

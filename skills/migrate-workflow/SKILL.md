@@ -10,7 +10,7 @@ Temporary skill: delete it once every repository is migrated. Move existing plan
 
 ## 1. Set up
 
-If `.local/` does not exist, follow /setup-workflow first (it creates `.local/`, excludes it from Git and copies conventions and delegation).
+If `.local/` does not exist, follow /setup-workflow first (it creates `.local/`, excludes it from Git and copies the shared rules).
 
 ## 2. Inventory
 

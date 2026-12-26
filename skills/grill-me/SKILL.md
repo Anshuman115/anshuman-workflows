@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Adapted from Matt Pocock's `grilling` and `domain-modeling` skills (github.com/mattpocock/skills).
 
-Read the project rules and `.local/conventions.md` if present, else ../../conventions.md relative to this skill's real directory. Read `.local/glossary.md`, any shared `GLOSSARY.md`, `.local/lessons.md` and the relevant code before the first round. Before delegating, read `.local/delegation.md` if present, else ../../delegation.md relative to this skill's real directory.
+Read the project rules and `.local/conventions.md` if present, else ../../rules/conventions.md relative to this skill's real directory. Read `.local/glossary.md`, any shared `GLOSSARY.md`, `.local/lessons.md` and the relevant code before the first round. Before delegating, read `.local/delegation.md` if present, else ../../rules/delegation.md relative to this skill's real directory.
 
 Interview the user relentlessly until you reach a shared understanding. Start from who is trying to do what and how they know it worked. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 

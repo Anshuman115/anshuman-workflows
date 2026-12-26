@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Close feature
 
-Read `.local/conventions.md` if present, else ../../conventions.md relative to this skill's real directory. Resolve the named feature under `.local/features/<feature>/`. This is a feature operation, not work package resolution, milestone approval or release.
+Read `.local/conventions.md` if present, else ../../rules/conventions.md relative to this skill's real directory. Resolve the named feature under `.local/features/<feature>/`. This is a feature operation, not work package resolution, milestone approval or release.
 
 **Quick check first.** Read the spec, the work packages and their comments, milestones and any QA notes. List the open items: unticked criteria, unresolved work packages, unmerged milestones.
 

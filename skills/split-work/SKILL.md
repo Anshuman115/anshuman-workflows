@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Break a spec, plan or conversation into **work packages** (WP-01, WP-02, …): tracer-bullet vertical slices, each sized for one fresh agent session, each declaring the work packages that **block** it. Then, for larger features, offer milestones.
 
-Read `.local/conventions.md` if present, else ../../conventions.md relative to this skill's real directory. Read `.local/lessons.md`, `.local/glossary.md` and any existing `docs/adr/` if present (read only). Give each work package observable normal, boundary and recovery criteria and the public surface to exercise. Include handoffs between work packages.
+Read `.local/conventions.md` if present, else ../../rules/conventions.md relative to this skill's real directory. Read `.local/lessons.md`, `.local/glossary.md` and any existing `docs/adr/` if present (read only). Give each work package observable normal, boundary and recovery criteria and the public surface to exercise. Include handoffs between work packages.
 
 ## 1. Gather context
 

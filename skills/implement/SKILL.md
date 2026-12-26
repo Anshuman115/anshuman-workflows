@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Unified work package and milestone implementation workflow. Automatically adapts when `milestones.md` is present, keeps parallel work package work isolated on sequential short-lived milestone branches, stops at every milestone for explicit owner approval, and never touches production `main`.
 
-Read `.local/conventions.md` if present, else ../../conventions.md relative to this skill's real directory. Same for delegation.md. Implementation may run in the planning chat or a new one, as the owner prefers. /review-work is optional and never a precondition; if a work package is unclear or blocked, ask the owner instead of stopping. Use the project's checkout method wherever this skill says isolated checkout. Only perform Git writes permitted by the owner and repository.
+Read `.local/conventions.md` if present, else ../../rules/conventions.md relative to this skill's real directory. Same for delegation.md. Implementation may run in the planning chat or a new one, as the owner prefers. /review-work is optional and never a precondition; if a work package is unclear or blocked, ask the owner instead of stopping. Use the project's checkout method wherever this skill says isolated checkout. Only perform Git writes permitted by the owner and repository.
 
 ## Iron Laws (No Exceptions)
 

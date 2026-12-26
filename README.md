@@ -14,7 +14,7 @@ The installer links the skills into `~/.agents/skills`, `~/.omp/agent/skills` an
 
 | Command | Purpose |
 | --- | --- |
-| /setup-workflow | Once per repo: create the private `.local/` folder with your conventions and delegation rules |
+| /setup-workflow | Once per repo: create the private `.local/` folder with your shared rules |
 | /grill-me | Discuss the idea, challenge assumptions, settle decisions |
 | /write-spec | Write what we are building, why, and the decisions made |
 | /split-work | Break the spec into work packages (WP-01…) with blocking edges; offers milestones for bigger features |
@@ -39,6 +39,7 @@ How much to use:
 .local/                     # private, excluded from Git
 ├── conventions.md          # coding rules, adapted per repo
 ├── delegation.md           # lead and worker rules
+├── <other rules>.md        # anything else in rules/
 ├── glossary.md             # optional
 ├── lessons.md              # one line per lesson
 ├── features/<feature>/
@@ -48,7 +49,7 @@ How much to use:
 └── archive/<feature>/
 ```
 
-[conventions.md](conventions.md) and [delegation.md](delegation.md) here are the master copies; /setup-workflow copies them into each repo. [ui-checks.md](ui-checks.md) guides the optional review and QA of screens. [workflow.json](workflow.json) lists the steps in order; my website draws its diagram from it, so update it when a step changes.
+[rules/](rules/) holds the master copies. /setup-workflow copies every `.md` file in it into each repo, so to add a shared rule, add a file there. In a repo that is already set up, run /setup-workflow again to bring it in. [ui-checks.md](ui-checks.md) guides the optional review and QA of screens. [workflow.json](workflow.json) lists the steps in order; my website draws its diagram from it, so update it when a step changes. The website also lists the files in `rules/`.
 
 ## Credits
 

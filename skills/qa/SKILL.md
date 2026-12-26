@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # QA
 
-Optional: run only when the owner asks. It pays off mostly on UI work. Arguments: feature slug and a selector (work package number, milestone ID, `implemented` or `final`); if the selector is missing or unclear, ask. A fresh chat is preferred; in the planning or implementation chat, say the run is not independent and carry on. **Never run against production. QA cannot approve or merge.** Read `.local/conventions.md` if present, else ../../conventions.md relative to this skill's real directory. Same for delegation.md.
+Optional: run only when the owner asks. It pays off mostly on UI work. Arguments: feature slug and a selector (work package number, milestone ID, `implemented` or `final`); if the selector is missing or unclear, ask. A fresh chat is preferred; in the planning or implementation chat, say the run is not independent and carry on. **Never run against production. QA cannot approve or merge.** Read `.local/conventions.md` if present, else ../../rules/conventions.md relative to this skill's real directory. Same for delegation.md.
 
 Scale the run to the request. The owner may ask for a few named checks; run those and stop. The steps below describe a full run.
 

@@ -14,7 +14,7 @@ Before spawning sub-agents, write a user-facing explanation of the problem space
 - The dependencies it would rely on, and which category they fall into (see [DEEPENING.md](DEEPENING.md))
 - A rough illustrative code sketch to ground the constraints, not a proposal, just a way to make the constraints concrete
 
-Show this to the user. Before Step 2, follow `.local/delegation.md` if present, else ../../delegation.md relative to this skill's real directory, for worker selection and approval.
+Show this to the user. Before Step 2, follow `.local/delegation.md` if present, else ../../rules/delegation.md relative to this skill's real directory, for worker selection and approval.
 
 ### 2. Spawn sub-agents
 
